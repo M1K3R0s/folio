@@ -1,5 +1,5 @@
 // Funzionamento offline: serve i file dalla cache e la aggiorna in sottofondo.
-const CACHE = 'cronache-b9b25e9fb9';
+const CACHE = 'cronache-bd01c11c8f';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable.png', './icona.svg', './inter-corsivo.woff2', './garamond.woff2', './garamond-corsivo.woff2', './literata.woff2', './literata-corsivo.woff2'];
 
 self.addEventListener('install', e => {
