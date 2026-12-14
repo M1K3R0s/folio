@@ -1,0 +1,29 @@
+{
+ "name": "Folio",
+ "short_name": "Folio",
+ "lang": "it",
+ "description": "Scrivi il tuo libro, di qualsiasi genere: capitoli, schede, collegamenti, linea del tempo, mappe e revisione.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#131412",
+ "theme_color": "#131412",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
