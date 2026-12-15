@@ -1,6 +1,6 @@
 // Funzionamento offline: serve i file dalla cache e la aggiorna in sottofondo.
-const CACHE = 'cronache-bd01c11c8f';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable.png', './icona.svg', './inter-corsivo.woff2', './garamond.woff2', './garamond-corsivo.woff2', './literata.woff2', './literata-corsivo.woff2'];
+const CACHE = 'cronache-e20eaf506b';
+const FILES = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-180.png","./icon-maskable.png","./icona.svg","./amano.woff2","./atkinson-corsivo.woff2","./atkinson-grassetto.woff2","./atkinson.woff2","./baskerville-corsivo.woff2","./baskerville-grassetto.woff2","./baskerville.woff2","./courier-corsivo.woff2","./courier-grassetto.woff2","./courier.woff2","./crimson-corsivo.woff2","./crimson.woff2","./dislessia-corsivo.woff2","./dislessia-grassetto.woff2","./dislessia.woff2","./garamond-corsivo.woff2","./garamond.woff2","./inter-corsivo.woff2","./literata-corsivo.woff2","./literata.woff2"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
