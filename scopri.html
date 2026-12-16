@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio · Scrivi la storia che hai in testa</title>
+<meta name="description" content="Folio è un'app gratuita per scrivere libri di ogni genere: romanzi, racconti, poesia, teatro. Funziona anche offline, su iPhone, iPad e PC.">
+<meta name="theme-color" content="#121410">
+<meta property="og:title" content="Folio · Scrivi la storia che hai in testa">
+<meta property="og:description" content="Un'app gratuita per scrivere il tuo libro: schede, mappe, linea del tempo, lettori di prova. Anche offline.">
+<meta property="og:image" content="folio-trailer.jpg">
+<link rel="icon" type="image/svg+xml" href="icona.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face { font-family: "Inter"; src: url("inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("literata.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("garamond.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("amano.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("courier.woff2") format("woff2"); font-display: swap; }
+:root {
+  --inchiostro: #121410; --notte: #0d0e0b; --carta: #f4eedf; --carta-testo: #2a2620;
+  --foglia: #9cc46f; --foglia-scura: #3f6b2c; --testo: #efeadf; --tenue: #aaa496; --filo: #2a2c26;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--inchiostro); color: var(--testo); font: 18px/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--foglia); outline-offset: 3px; border-radius: 8px; }
+.largo { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+/* testata */
+.testata { position: sticky; top: 0; z-index: 10; padding-top: var(--safe-t); background: color-mix(in srgb, var(--inchiostro) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--filo); }
+.testata .largo { display: flex; align-items: center; gap: 12px; height: 64px; }
+.marchio { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 21px; letter-spacing: -.4px; text-decoration: none; }
+.marchio img { width: 34px; height: 34px; border-radius: 9px; }
+.testata nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.testata nav a.legg { text-decoration: none; color: var(--tenue); font-size: 15.5px; padding: 8px 10px; border-radius: 10px; }
+.testata nav a.legg:hover { color: var(--testo); }
+@media (max-width: 640px) { .testata nav a.legg { display: none; } }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 14px; font: 600 17px/1 "Inter", sans-serif; text-decoration: none; border: 1.5px solid var(--filo); background: #1b1d18; color: var(--testo); cursor: pointer; }
+.btn:hover { border-color: #3a3d34; }
+.btn.pri { background: var(--foglia); border-color: var(--foglia); color: #142010; }
+.btn.pri:hover { background: #acd182; }
+.btn.picc { min-height: 40px; padding: 0 16px; font-size: 15.5px; border-radius: 11px; }
+
+/* apertura: il titolo e la pagina che si scrive da sola */
+.apertura { padding: clamp(48px, 9vw, 110px) 0 clamp(56px, 8vw, 100px); }
+.apertura .largo { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+@media (max-width: 900px) {
+  /* sul telefono la pagina che si scrive viene subito dopo il titolo */
+  .apertura .largo { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .apertura .largo > .intro-testo { display: contents; }
+  .apertura h1 { order: 1; }
+  .pagina-viva { order: 2; margin-top: 28px; }
+  .apertura p.sotto { order: 3; margin: 30px 0 24px; font-size: 18px; }
+  .azioni { order: 4; }
+  .nota { order: 5; }
+  .generi { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .generi::-webkit-scrollbar { display: none; }
+  .generi button { flex: none; }
+}
+h1 { margin: 0; font-size: clamp(46px, 7vw, 84px); line-height: .98; letter-spacing: -2.8px; font-weight: 780; text-wrap: balance; }
+.apertura p.sotto { margin: 26px 0 32px; max-width: 30em; font-size: 20px; color: var(--tenue); }
+.azioni { display: flex; gap: 10px; flex-wrap: wrap; }
+.nota { margin-top: 18px; font-size: 15px; color: var(--tenue); }
+.pagina-viva { position: relative; }
+.generi { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+@media (max-width: 900px) { .pagina-viva .generi { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; } .pagina-viva .generi::-webkit-scrollbar { display: none; } .pagina-viva .generi button { flex: none; } }
+.generi button { font: 600 15px/1 "Inter", sans-serif; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--filo); background: transparent; color: var(--tenue); cursor: pointer; }
+.generi button[aria-pressed="true"] { background: var(--testo); border-color: var(--testo); color: var(--inchiostro); }
+.foglio { position: relative; min-height: 380px; padding: 48px 46px 56px; border-radius: 6px; background: var(--carta); color: var(--carta-testo); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 40px 90px rgba(0,0,0,.5); transition: background .5s, color .5s; }
+.foglio::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(0,0,0,.06); border-radius: 3px; pointer-events: none; }
+.foglio .cap { font: 600 13px/1 "Inter", sans-serif; letter-spacing: .3px; color: rgba(42,38,32,.55); margin-bottom: 22px; }
+.foglio .testo { font-size: 29px; line-height: 1.5; min-height: 6.2em; white-space: pre-wrap; }
+.foglio .cursore { display: inline-block; width: 3px; height: 1.05em; margin-left: 2px; vertical-align: -.16em; background: var(--foglia-scura); animation: batte 1s steps(1) infinite; }
+@keyframes batte { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .foglio .cursore { animation: none; } }
+.foglio .stile { position: absolute; left: 46px; bottom: 20px; font: 500 13.5px/1 "Inter", sans-serif; color: rgba(42,38,32,.55); }
+.foglio[data-g="fantasy"] .testo { font-family: "EB Garamond", serif; font-size: 32px; }
+.foglio[data-g="amore"] .testo { font-family: "Caveat", cursive; font-size: 38px; line-height: 1.35; }
+.foglio[data-g="horror"] { background: #16181c; color: #d9d4c8; }
+.foglio[data-g="horror"] .cap, .foglio[data-g="horror"] .stile { color: rgba(217,212,200,.5); }
+.foglio[data-g="horror"]::before { border-color: rgba(255,255,255,.06); }
+.foglio[data-g="horror"] .testo { font-family: "Courier Prime", monospace; font-size: 25px; }
+.foglio[data-g="horror"] .cursore { background: #e0584a; }
+.foglio[data-g="giallo"] .testo { font-family: "Literata", serif; font-size: 27px; }
+@media (max-width: 560px) { .foglio { padding: 34px 26px 50px; min-height: 300px; } .foglio .testo { font-size: 23px; min-height: 5.6em; } .azioni .btn { flex: 1 1 auto; justify-content: center; } .foglio[data-g="fantasy"] .testo { font-size: 27px; } .foglio[data-g="amore"] .testo { font-size: 32px; } .foglio[data-g="horror"] .testo { font-size: 21px; } .foglio .stile { left: 26px; } }
+
+/* il trailer */
+.trailer { padding: clamp(56px, 9vw, 110px) 0; border-top: 1px solid var(--filo); background: var(--notte); }
+.trailer .largo { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 7vw, 96px); align-items: center; }
+@media (max-width: 820px) { .trailer .largo { grid-template-columns: 1fr; justify-items: center; text-align: left; } }
+.telefono { width: min(330px, 78vw); aspect-ratio: 9 / 16; border-radius: 44px; padding: 10px; background: #050505; box-shadow: 0 0 0 1.5px #2c2d29, 0 40px 100px rgba(0,0,0,.6); }
+.telefono video { width: 100%; height: 100%; border-radius: 35px; display: block; object-fit: cover; background: #000; }
+h2 { margin: 0 0 16px; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.02; letter-spacing: -1.6px; font-weight: 760; text-wrap: balance; }
+.trailer p { color: var(--tenue); max-width: 32em; margin: 0 0 24px; }
+
+/* le schermate: una striscia da scorrere, come sfogliare il telefono */
+.schermate { padding: clamp(56px, 9vw, 110px) 0 clamp(40px, 6vw, 70px); border-top: 1px solid var(--filo); }
+.schermate .intro { max-width: 34em; color: var(--tenue); margin: 0; }
+.striscia { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 36px max(20px, calc((100% - 1120px) / 2)) 24px; scrollbar-width: thin; scrollbar-color: #3a3d34 transparent; }
+.striscia figure { flex: none; width: 250px; margin: 0; scroll-snap-align: center; }
+.striscia img { display: block; width: 100%; height: auto; aspect-ratio: 585 / 1266; border-radius: 26px; border: 1.5px solid #2c2d29; background: #1a1b17; }
+.striscia figcaption { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--tenue); }
+.striscia figcaption b { display: block; color: var(--testo); font-weight: 600; }
+@media (max-width: 560px) { .striscia figure { width: 72vw; } }
+
+/* l'indice: cosa c'è dentro Folio, come l'indice di un libro */
+.indice { padding: clamp(56px, 9vw, 110px) 0; border-top: 1px solid var(--filo); }
+.indice .intro { max-width: 34em; color: var(--tenue); margin: 0 0 40px; }
+.voci { list-style: none; margin: 0; padding: 0; counter-reset: cap; columns: 2; column-gap: 64px; }
+@media (max-width: 820px) { .voci { columns: 1; } }
+.voci li { break-inside: avoid; padding: 18px 0 20px; border-bottom: 1px solid var(--filo); }
+.voci .riga { display: flex; align-items: baseline; gap: 12px; font-family: "Literata", serif; font-size: 23px; line-height: 1.25; }
+.voci .riga::before { counter-increment: cap; content: counter(cap, upper-roman) "."; font: 600 14px/1 "Inter", sans-serif; color: var(--foglia); min-width: 34px; }
+.voci .riga .punti { flex: 1; border-bottom: 2px dotted #3a3d34; transform: translateY(-5px); }
+.voci .riga .pag { font: 500 14px/1 "Inter", sans-serif; color: var(--tenue); }
+.voci p { margin: 8px 0 0 46px; color: var(--tenue); font-size: 16.5px; line-height: 1.5; max-width: 36em; }
+
+/* al sicuro */
+.sicuro { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--filo); background: var(--notte); }
+.sicuro .largo { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 80px); align-items: start; }
+@media (max-width: 820px) { .sicuro .largo { grid-template-columns: 1fr; } }
+.sicuro p { color: var(--tenue); margin: 0 0 14px; max-width: 34em; }
+.pallino { display: inline-flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--filo); background: #171914; font-size: 16px; color: var(--testo); }
+.pallino::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--foglia); box-shadow: 0 0 0 4px rgba(156,196,111,.22); }
+.fatti { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.fatti li { padding-left: 30px; position: relative; color: var(--testo); }
+.fatti li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2.5px solid var(--foglia); border-bottom: 2.5px solid var(--foglia); transform: rotate(-45deg); }
+.fatti small { display: block; color: var(--tenue); font-size: 15.5px; }
+
+/* installare: tre passi per dispositivo */
+.installa { padding: clamp(56px, 9vw, 110px) 0; border-top: 1px solid var(--filo); }
+.dispositivi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+@media (max-width: 900px) { .dispositivi { grid-template-columns: 1fr; } }
+.dispositivo { padding: 24px 24px 26px; border-radius: 18px; background: #171914; border: 1px solid var(--filo); }
+.dispositivo h3 { margin: 0 0 14px; font-size: 21px; letter-spacing: -.3px; }
+.dispositivo ol { margin: 0; padding-left: 22px; color: var(--tenue); }
+.dispositivo li { margin: 0 0 8px; padding-left: 4px; }
+.dispositivo li b { color: var(--testo); font-weight: 600; }
+
+/* chiusura */
+.chiusura { padding: clamp(64px, 10vw, 130px) 0 calc(48px + var(--safe-b)); border-top: 1px solid var(--filo); text-align: center; }
+.chiusura h2 { font-family: "Literata", serif; font-weight: 600; letter-spacing: -1px; }
+.chiusura .azioni { justify-content: center; margin-top: 26px; }
+.piede { margin-top: 70px; color: #7f7a6f; font-size: 14px; line-height: 1.6; }
+.piede a { color: #9c968a; }
+</style>
+</head>
+<body>
+<header class="testata">
+  <div class="largo">
+    <a class="marchio" href="#"><img src="icon-192.png" alt="">Folio</a>
+    <nav aria-label="Pagina"><a class="legg" href="#trailer">Il trailer</a><a class="legg" href="#dentro">Cosa c'è dentro</a><a class="legg" href="#installa">Installala</a><a class="btn pri picc" href="./">Apri Folio</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="apertura">
+    <div class="largo">
+      <div class="intro-testo">
+        <h1>Scrivi la storia che hai in testa.</h1>
+        <p class="sotto">Folio è un'app gratuita per scrivere il tuo libro, dalla prima idea all'ultima pagina. Un romanzo, una raccolta di racconti, un copione, delle poesie: tutto in un posto, anche senza internet.</p>
+        <div class="azioni"><a class="btn pri" href="./">Apri Folio e comincia a scrivere</a><a class="btn" href="#trailer">Guarda il trailer</a></div>
+        <p class="nota">Su iPhone, iPad, Android e PC. Niente account: i tuoi libri restano sul tuo dispositivo.</p>
+      </div>
+      <div class="pagina-viva">
+        <div class="generi" role="group" aria-label="Prova un genere">
+          <button type="button" data-g="fantasy" aria-pressed="true">Un drago</button>
+          <button type="button" data-g="amore" aria-pressed="false">Un amore</button>
+          <button type="button" data-g="horror" aria-pressed="false">Un incubo</button>
+          <button type="button" data-g="giallo" aria-pressed="false">Un delitto</button>
+        </div>
+        <div class="foglio" id="foglio" data-g="fantasy" aria-live="polite">
+          <div class="cap" id="cap">Capitolo 1 · La torre di cenere</div>
+          <div class="testo"><span id="testo"></span><span class="cursore" aria-hidden="true"></span></div>
+          <div class="stile" id="stile">Garamond, foglio crema</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trailer" id="trailer">
+    <div class="largo">
+      <div class="telefono"><video src="folio-trailer.mp4" poster="folio-trailer.jpg" controls playsinline preload="metadata" aria-label="Il trailer di Folio, un minuto"></video></div>
+      <div>
+        <h2>Un minuto per vedere tutto.</h2>
+        <p>Un drago, una storia d'amore, un incubo: tre libri scritti dal vivo in Folio, ognuno con il suo stile. Poi le schede, le mappe, i suoni d'ambiente e i lettori di prova.</p>
+        <a class="btn" href="folio-trailer.mp4" download>Scarica il trailer</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="schermate" id="schermate" aria-labelledby="t-schermate">
+    <div class="largo">
+      <h2 id="t-schermate">Com'è fatta.</h2>
+      <p class="intro">Schermate vere, da un iPhone. Scorri di lato.</p>
+    </div>
+    <div class="striscia" tabindex="0" aria-label="Schermate di Folio">
+      <figure><img src="schermata-home.webp" alt="La pagina del progetto: il libro, il pulsante Continua a scrivere e le schede" loading="lazy" width="585" height="1266"><figcaption><b>Il tuo progetto</b>Riprendi da dove eri rimasto, con un tocco.</figcaption></figure>
+      <figure><img src="schermata-link.webp" alt="Una scena con i nomi dei personaggi sottolineati e la scheda che si apre" loading="lazy" width="585" height="1266"><figcaption><b>Link mentre scrivi</b>Tocchi un nome e si apre la sua scheda.</figcaption></figure>
+      <figure><img src="schermata-grafo.webp" alt="Il grafo delle relazioni tra personaggi, luoghi ed eventi" loading="lazy" width="585" height="1266"><figcaption><b>Le relazioni</b>Chi è legato a chi, tutto su una pagina.</figcaption></figure>
+      <figure><img src="schermata-tempo.webp" alt="La linea del tempo con gli anni e gli eventi della storia" loading="lazy" width="585" height="1266"><figcaption><b>La linea del tempo</b>Le date della storia, in ordine.</figcaption></figure>
+      <figure><img src="schermata-suoni.webp" alt="I suoni d'ambiente: fuoco, pioggia e tuoni accesi insieme" loading="lazy" width="585" height="1266"><figcaption><b>Suoni d'ambiente</b>Fino a tre insieme, ognuno col suo volume.</figcaption></figure>
+      <figure><img src="schermata-lettore-commento.webp" alt="Un lettore di prova che scrive un commento su una frase" loading="lazy" width="585" height="1266"><figcaption><b>Lettori di prova</b>Commentano le frasi, tu leggi i commenti.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="indice" id="dentro">
+    <div class="largo">
+      <h2>Cosa c'è dentro.</h2>
+      <p class="intro">Le cose che servono a chi scrive, ognuna al suo posto. Quello che non usi resta in disparte.</p>
+      <ol class="voci">
+        <li><div class="riga">Scrivere<span class="punti"></span><span class="pag">si salva da solo</span></div><p>Capitoli e scene, scrittura a schermo intero, obiettivi di parole, versioni precedenti di ogni scena. Romanzo, racconti, teatro, sceneggiatura, poesia, diario.</p></li>
+        <li><div class="riga">Il tuo stile<span class="punti"></span><span class="pag">nove caratteri</span></div><p>Da libro, a mano, macchina da scrivere, alta leggibilità e per la dislessia. Il colore del foglio, la pagina giustificata con il rientro, come in un libro stampato.</p></li>
+        <li><div class="riga">Personaggi e luoghi<span class="punti"></span><span class="pag">schede</span></div><p>Ogni idea ha la sua scheda, con i campi giusti per il tuo genere. Accendi «Link» mentre scrivi: tocchi un nome e si apre la sua scheda.</p></li>
+        <li><div class="riga">Il mondo della storia<span class="punti"></span><span class="pag">mappe e tempo</span></div><p>Mappe disegnate da te, la linea del tempo con le date, le relazioni tra i personaggi, chi compare in quali capitoli.</p></li>
+        <li><div class="riga">L'atmosfera<span class="punti"></span><span class="pag">suoni</span></div><p>Fuoco, pioggia, tuoni, mare, fiume e bar in sottofondo, fino a tre insieme. Detta a voce, cerca e sostituisci in tutto il libro.</p></li>
+        <li><div class="riga">Rileggere<span class="punti"></span><span class="pag">revisione</span></div><p>Cosa hai cambiato tra una versione e l'altra, parola per parola. «Da sistemare» raccoglie note a margine, ripetizioni e fili in sospeso.</p></li>
+        <li><div class="riga">Farlo leggere<span class="punti"></span><span class="pag">lettori di prova</span></div><p>Mandi il libro a un amico: lo legge in Folio, commenta le frasi e ti rimanda i commenti, che arrivano attaccati al testo.</p></li>
+        <li><div class="riga">Pubblicare<span class="punti"></span><span class="pag">PDF, Word, ePub</span></div><p>Il libro impaginato, il manoscritto per gli editori con battute e cartelle, l'ePub per i lettori digitali.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sicuro">
+    <div class="largo">
+      <div>
+        <h2>I tuoi libri, al sicuro.</h2>
+        <p>Folio salva mentre scrivi e funziona anche in aereo. Un pallino ti dice quando hai messo l'ultima copia al sicuro fuori dall'app.</p>
+        <span class="pallino">Ultimo salvataggio di sicurezza: oggi alle 9:40</span>
+      </div>
+      <ul class="fatti">
+        <li>Niente account e niente pubblicità<small>I libri stanno sul tuo dispositivo, non su un server di qualcun altro.</small></li>
+        <li>Backup automatico ogni giorno<small>Sul computer, in una cartella che scegli tu, con le ultime 7 copie.</small></li>
+        <li>Su più dispositivi, se vuoi<small>Con GitHub sincronizzi telefono e computer; il collegamento resta solo tuo.</small></li>
+        <li>Sempre aggiornata<small>Quando esce una versione nuova, Folio te lo dice con un avviso.</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="installa" id="installa">
+    <div class="largo">
+      <h2>Mettila sul tuo telefono.</h2>
+      <p style="color:var(--tenue);max-width:34em;margin:0">Folio si installa dal browser, come un'app vera: un'icona sulla schermata Home e funziona anche offline.</p>
+      <div class="dispositivi">
+        <div class="dispositivo"><h3>iPhone e iPad</h3><ol><li>Apri Folio con <b>Safari</b>.</li><li>Tocca <b>Condividi</b> (il quadrato con la freccia).</li><li>Scegli <b>Aggiungi alla schermata Home</b>.</li></ol></div>
+        <div class="dispositivo"><h3>Android</h3><ol><li>Apri Folio con <b>Chrome</b>.</li><li>Tocca il menu con i <b>tre puntini</b>.</li><li>Scegli <b>Installa app</b>.</li></ol></div>
+        <div class="dispositivo"><h3>Computer</h3><ol><li>Apri Folio con <b>Chrome</b> o <b>Edge</b>.</li><li>Clicca l'icona <b>Installa</b> nella barra dell'indirizzo.</li><li>La trovi tra i programmi, come le altre app.</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chiusura">
+    <div class="largo">
+      <h2>La prima pagina ti aspetta.</h2>
+      <div class="azioni"><a class="btn pri" href="./">Apri Folio</a></div>
+      <p class="piede">Folio è gratuito. Caratteri con licenza SIL Open Font License; suoni d'ambiente dal progetto Moodist (CC0 e Pixabay); musica del trailer originale.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+// La pagina che si scrive da sola: una frase per genere, con il carattere giusto.
+const STORIE = {
+  fantasy: ["Capitolo 1 · La torre di cenere", "Per mille anni la torre aveva aspettato in silenzio. Poi il drago aprì le ali, e la notte prese fuoco.", "Garamond, foglio crema"],
+  amore: ["Capitolo 3 · Pioggia su Parigi", "Si erano riparati sotto la stessa tettoia, senza guardarsi. Lei rise, e per un attimo smise di piovere.", "Scrittura a mano, foglio crema"],
+  horror: ["Capitolo 7 · L'armadio", "La casa era vuota da anni. Al terzo rintocco, qualcuno bussò dall'interno dell'armadio.", "Macchina da scrivere, foglio notte"],
+  giallo: ["Capitolo 1 · Il faro spento", "La notte del 3 novembre, alle 2:17, la luce del faro si fermò. Nessuno, in paese, se ne accorse.", "Literata, foglio crema"],
+};
+const ordine = Object.keys(STORIE);
+const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const foglio = document.getElementById("foglio"), testo = document.getElementById("testo");
+let attuale = "fantasy", timer = 0, scelto = false;
+function mostra(g) {
+  clearTimeout(timer);
+  attuale = g;
+  const [cap, frase, stile] = STORIE[g];
+  foglio.dataset.g = g;
+  document.getElementById("cap").textContent = cap;
+  document.getElementById("stile").textContent = stile;
+  document.querySelectorAll(".generi button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === g)));
+  if (fermo) { testo.textContent = frase; return; }
+  let n = 0;
+  const passo = () => {
+    testo.textContent = frase.slice(0, n++);
+    if (n <= frase.length) timer = setTimeout(passo, frase[n - 2] === "." || frase[n - 2] === "," ? 260 : 34 + Math.random() * 40);
+    else if (!scelto) timer = setTimeout(() => mostra(ordine[(ordine.indexOf(g) + 1) % ordine.length]), 2600);
+  };
+  passo();
+}
+document.querySelectorAll(".generi button").forEach((b) => b.addEventListener("click", () => { scelto = true; mostra(b.dataset.g); }));
+mostra("fantasy");
+</script>
+</body>
+</html>

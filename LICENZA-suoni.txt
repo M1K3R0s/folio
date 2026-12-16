@@ -1,0 +1,14 @@
+Suoni d'ambiente di Folio
+
+Le registrazioni vengono dal progetto Moodist (https://github.com/remvze/moodist),
+che le distribuisce con licenza CC0 (pubblico dominio) o con la Pixabay Content License
+(uso libero, anche dentro un'app, senza obbligo di citazione).
+
+suono-fuoco.mp4    Moodist, nature/campfire.mp3   (tagliato a 60 s, volume uniformato)
+suono-pioggia.mp4  Moodist, rain/light-rain.mp3   (tagliato a 60 s, volume uniformato)
+suono-tuoni.mp4    Moodist, rain/thunder.mp3      (volume uniformato)
+suono-mare.mp4     Moodist, nature/waves.mp3      (tagliato a 64 s, volume uniformato)
+suono-fiume.mp4    Moodist, nature/river.mp3      (tagliato a 60 s, volume uniformato)
+suono-bar.mp4      Moodist, places/cafe.mp3       (tagliato a 80 s, volume uniformato)
+
+Convertiti in AAC 80 kbit/s. Nell'app ogni suono si ripete senza stacchi con una dissolvenza incrociata.
